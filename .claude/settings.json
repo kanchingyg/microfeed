@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bun run -s flaregate -- hook stop",
+            "command": "bun run --silent flaregate -- hook stop",
             "timeout": 600
           }
         ]

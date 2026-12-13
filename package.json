@@ -41,10 +41,10 @@
     "docs:deploy": "yarn docs:check && wrangler deploy --strict --env=\"\" --config docs/wrangler.jsonc",
     "check": "yarn theme-kit:test && yarn theme-kit:pack-check && yarn lint:openapi && yarn typecheck && yarn cli:check && yarn test && yarn build && wrangler deploy --dry-run --strict --config dist/server/wrangler.json && yarn docs:check",
     "flaregate": "bunx -y github:kanchingyg/flaregate#e7fc5df",
-    "ship": "bun run -s flaregate -- ship",
-    "verify": "bun run -s flaregate -- verify",
+    "ship": "bun run --silent flaregate -- ship",
+    "verify": "bun run --silent flaregate -- verify",
     "lint": "biome check .",
-    "fg:check": "bun run -s flaregate -- check"
+    "fg:check": "bun run --silent flaregate -- check"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.1.7",
