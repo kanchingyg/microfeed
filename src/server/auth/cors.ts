@@ -1,8 +1,9 @@
-import {isIntegrationApiPath} from "@/server/api/access";
+import {isIntegrationApiPath, isPublicApiPath} from "@/server/api/access";
 import {isOAuthMachineEndpoint} from "./request-origin";
 
 export function publicClientCorsPath(path: string): boolean {
   return isOAuthMachineEndpoint(path) || isIntegrationApiPath(path) ||
+    isPublicApiPath(path) ||
     ["/.well-known/microfeed", "/.well-known/oauth-protected-resource/api", "/.well-known/oauth-authorization-server/api/auth"].includes(path.replace(/\/$/u, ""));
 }
 export function publicClientCors(response: Response): Response {

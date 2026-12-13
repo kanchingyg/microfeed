@@ -167,6 +167,7 @@ describe("generated API reference", () => {
       "/tags/",
       "/tags/{slug}/",
       "/tags/by-id/{tagId}/",
+      "/health/",
       "/i/{slug}/chapters.json",
       "/feed/",
       "/items/",

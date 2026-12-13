@@ -483,6 +483,11 @@ export const apiErrorSchema = z.object({
   error: z.string(),
 }).meta({id: "Error"});
 
+export const apiHealthResponseSchema = z.object({
+  status: z.literal("ok").meta({description: "Process is accepting requests."}),
+  version: z.string().min(1).meta({description: "Running microfeed package version."}),
+}).meta({id: "HealthResponse"});
+
 export const apiSyncQuerySchema = z.object({
   cursor: z.string().min(1).max(1024).optional().meta({description: "Opaque continuation or completed cursor. Omit for initial download. Persist with the applied page in one local transaction."}),
   limit: z.coerce.number().int().min(1).max(100).default(100),
