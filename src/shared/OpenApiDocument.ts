@@ -30,6 +30,7 @@ import {
   apiSyncResponseSchema,
   apiSyncErrorSchema,
   apiClientDiscoverySchema,
+  apiHealthResponseSchema,
   apiOAuthServerMetadataSchema,
   apiSiteFileCreateResponseSchema,
   apiSiteFileInputSchema,
@@ -203,6 +204,7 @@ export const OPENAPI_DOCUMENT = createDocument({
     {name: "MCP", description: "OAuth-protected Streamable HTTP server, available separately from REST access."},
     {name: "Tags", description: "Manage always-public tags and their item memberships."},
     {name: "Discovery", description: "Public connection metadata for server-approved API clients."},
+    {name: "Health", description: "Unauthenticated process status for probes and operators."},
     {name: "Feed", description: "Read the complete feed."},
     {name: "Items", description: "Create and manage feed items."},
     {name: "Pages", description: "Create and manage standalone public Pages."},
@@ -242,6 +244,30 @@ export const OPENAPI_DOCUMENT = createDocument({
     },
     "/tags/{slug}/": tagOperations(false),
     "/tags/by-id/{tagId}/": tagOperations(true),
+    "/health/": {
+      get: {
+        security: [],
+        operationId: "getHealth",
+        summary: "Check process health",
+        description:
+          "Returns a small public status payload without authentication. " +
+          "Available even when the integration API is disabled.",
+        tags: ["Health"],
+        responses: {
+          "200": success(apiHealthResponseSchema),
+        },
+      },
+      head: {
+        security: [],
+        operationId: "headHealth",
+        summary: "Check process health without a body",
+        description: "Same availability rules as GET, without a response body.",
+        tags: ["Health"],
+        responses: {
+          "200": {description: "Process is accepting requests."},
+        },
+      },
+    },
     "/i/{slug}/chapters.json": {
       servers: [{url: "/", description: "Public site"}],
       get: {

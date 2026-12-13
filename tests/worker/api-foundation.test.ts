@@ -320,6 +320,12 @@ describe("API access decisions", () => {
         kind: "integration",
         legacy: false,
       });
+    expect(apiPathDetails(`${API_BASE_PATH}health/`)).toEqual({
+      canonicalPath: `${API_BASE_PATH}health/`,
+      kind: "public",
+      legacy: false,
+    });
+    expect(apiPathDetails("/api/health/")).toBeNull();
     expect(apiPathDetails("/api/pages/page-id/")).toBeNull();
     expect(apiPathDetails("/api/search/")).toBeNull();
     expect(apiPathDetails("/api/items/item-id/")).toEqual({
@@ -336,6 +342,14 @@ describe("API access decisions", () => {
     expect(apiPathDetails(`${API_BASE_PATH}items/one/extra/`)).toBeNull();
     expect(apiPathDetails("/api/unknown/")).toBeNull();
     expect(apiPathDetails("/api/auth/session/")).toBeNull();
+  });
+
+  it("allows the public health route without API credentials", async () => {
+    expect(await decideApiRequest(
+      env.FEED_DB,
+      request(`${API_BASE_PATH}health/`),
+      `${API_BASE_PATH}health/`,
+    )).toBe("allow-public");
   });
 
   it("adds deprecation metadata only to recognized compatibility routes", () => {

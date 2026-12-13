@@ -19,12 +19,13 @@ const PUBLIC_API_REFERENCE_SUFFIXES = new Set([
 
 export interface ApiPathDetails {
   canonicalPath: string;
-  kind: "integration" | "reference";
+  kind: "integration" | "public" | "reference";
   legacy: boolean;
 }
 
 export type ApiRequestDecision =
   | "allow-integration"
+  | "allow-public"
   | "allow-reference"
   | "insufficient-scope"
   | "not-found"
@@ -60,6 +61,13 @@ export function apiPathDetails(pathname: string): ApiPathDetails | null {
   for (const {base, legacy} of bases) {
     if (!pathname.startsWith(base)) continue;
     const suffix = pathname.slice(base.length);
+    if (!legacy && suffix === "health/") {
+      return {
+        canonicalPath: `${API_BASE_PATH}health/`,
+        kind: "public",
+        legacy: false,
+      };
+    }
     if (PUBLIC_API_REFERENCE_SUFFIXES.has(suffix)) {
       return {
         canonicalPath: `${API_BASE_PATH}${suffix}`,
@@ -81,6 +89,10 @@ export function apiPathDetails(pathname: string): ApiPathDetails | null {
 
 export function isPublicApiReferencePath(pathname: string): boolean {
   return apiPathDetails(pathname)?.kind === "reference";
+}
+
+export function isPublicApiPath(pathname: string): boolean {
+  return apiPathDetails(pathname)?.kind === "public";
 }
 
 export function isIntegrationApiPath(pathname: string): boolean {
@@ -129,6 +141,9 @@ export async function decideApiRequest(
 ): Promise<ApiRequestDecision> {
   const settings = await readApiAccessSettings(database);
   const details = apiPathDetails(pathname);
+  if (details?.kind === "public") {
+    return "allow-public";
+  }
   if (details?.kind === "reference") {
     return settings.enabled && settings.publicDocsEnabled
       ? "allow-reference"

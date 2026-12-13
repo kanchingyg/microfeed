@@ -121,3 +121,5 @@ webpack-stats.json
 !packages/theme-kit/assets/starter/.microfeed/schemas/
 !packages/theme-kit/assets/starter/.microfeed/schemas/*.json
 src/worker-configuration.d.ts
+*.bak
+*.bak.*

@@ -172,6 +172,10 @@ const handleRequest = defineMiddleware(async (context, next) => {
       pathname,
       env.MICROFEED_ADMIN_AUTH_MODE,
     );
+    if (decision === "allow-public") {
+      // Public status routes skip feed hydration and authentication.
+      return next();
+    }
     if (decision === "allow-reference") {
       return addLegacyApiDeprecationHeaders(
         await next(),
