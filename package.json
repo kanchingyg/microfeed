@@ -39,7 +39,12 @@
     "docs:check": "astro check --root docs && yarn docs:build && node docs/scripts/check-build.mjs",
     "docs:upload-preview": "yarn docs:check && wrangler deploy --strict --env preview --config docs/wrangler.jsonc",
     "docs:deploy": "yarn docs:check && wrangler deploy --strict --env=\"\" --config docs/wrangler.jsonc",
-    "check": "yarn theme-kit:test && yarn theme-kit:pack-check && yarn lint:openapi && yarn typecheck && yarn cli:check && yarn test && yarn build && wrangler deploy --dry-run --strict --config dist/server/wrangler.json && yarn docs:check"
+    "check": "yarn theme-kit:test && yarn theme-kit:pack-check && yarn lint:openapi && yarn typecheck && yarn cli:check && yarn test && yarn build && wrangler deploy --dry-run --strict --config dist/server/wrangler.json && yarn docs:check",
+    "flaregate": "bunx -y github:kanchingyg/flaregate#e7fc5df",
+    "ship": "bun run --silent flaregate -- ship",
+    "verify": "bun run --silent flaregate -- verify",
+    "lint": "biome check .",
+    "fg:check": "bun run --silent flaregate -- check"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.1.7",
@@ -87,6 +92,7 @@
     "@astrojs/check": "^0.9.10",
     "@astrojs/sitemap": "^3.7.3",
     "@astrojs/starlight": "0.41.6",
+    "@biomejs/biome": "2.6.10",
     "@cloudflare/vitest-pool-workers": "^0.19.0",
     "@modelcontextprotocol/client": "^2.4.0",
     "@redocly/cli": "^2.44.1",
